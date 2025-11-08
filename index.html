@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Review Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>MovieSphere</h1>
+        </div>
+        <div class="search-container">
+            <input type="text" id="movie-search" placeholder="Search for a movie..." autocomplete="off">
+            <button id="search-btn"><i class="fas fa-search"></i></button>
+            <div id="search-suggestions" class="suggestions-box"></div>
+        </div>
+    </header>
+    <main>
+        <nav class="genre-tabs">
+            <button class="tab active" data-genre="action">Action</button>
+            <button class="tab" data-genre="comedy">Comedy</button>
+            <button class="tab" data-genre="horror">Horror</button>
+            <button class="tab" data-genre="sci-fi">Sci-Fi</button>
+        </nav>
+
+        <section id="action" class="genre-section">
+            <h2>Action</h2>
+            <div class="movie-grid" id="action-grid">
+                </div>
+        </section>
+
+        <section id="comedy" class="genre-section hidden">
+            <h2>Comedy</h2>
+            <div class="movie-grid" id="comedy-grid">
+                </div>
+        </section>
+
+        <section id="horror" class="genre-section hidden">
+            <h2>Horror</h2>
+            <div class="movie-grid" id="horror-grid">
+                </div>
+        </section>
+
+        <section id="sci-fi" class="genre-section hidden">
+            <h2>Sci-Fi</h2>
+            <div class="movie-grid" id="sci-fi-grid">
+                </div>
+        </section>
+
+        <section id="search-results-section" class="hidden">
+            <h2>Search Results</h2>
+            <div id="search-results-container" class="movie-grid">
+                </div>
+        </section>
+        
+        <section id="movie-details-section" class="hidden">
+            <div id="movie-details-container">
+                <div class="movie-info">
+                    <img id="movie-poster" src="" alt="Movie Poster">
+                    <div class="movie-text">
+                        <h2 id="movie-title"></h2>
+                        <p id="movie-year"></p>
+                        <p id="movie-plot"></p>
+                        <a id="imdb-link" href="#" target="_blank">View on IMDb <i class="fas fa-external-link-alt"></i></a>
+                    </div>
+                </div>
+                
+                <div class="review-section">
+                    <h3>Your Review</h3>
+                    <form id="review-form">
+                        <div class="rating-container">
+                            <label>Rating:</label>
+                            <div class="star-rating" id="star-rating">
+                                <i class="far fa-star" data-rating="1"></i>
+                                <i class="far fa-star" data-rating="2"></i>
+                                <i class="far fa-star" data-rating="3"></i>
+                                <i class="far fa-star" data-rating="4"></i>
+                                <i class="far fa-star" data-rating="5"></i>
+                            </div>
+                        </div>
+                        <textarea id="movie-review" placeholder="Write your review here..."></textarea>
+                        <button type="submit">Submit Review</button>
+                    </form>
+                </div>
+
+                <div class="saved-reviews-container">
+                    <h3>User Reviews</h3>
+                    <ul id="saved-reviews-list"></ul>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="loading-spinner" class="spinner hidden"></div>
+    <div id="message-container"></div>
+    <footer>
+        <p>&copy; 2024 MovieSphere</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
